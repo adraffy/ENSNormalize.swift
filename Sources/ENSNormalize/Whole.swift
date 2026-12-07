@@ -5,33 +5,19 @@
 //  Created by raffy.eth on 8/26/25.
 //
 
+/// A whole-script confusable set.
 public enum Whole: Sendable {
 
+    /// - valid: members that are allowed to be confusable
+    /// - confused: members that are confusable
+    /// - complements: member => indices into `ENSIP15.groups` (in priority order)
+    ///   of the groups outside of its own extent that contain a lookalike
     case confusable(
         valid: Set<Cp>,
         confused: Set<Cp>,
-        complements: [Cp: [UInt8]]
+        complements: [Cp: [Int]]
     )
+    /// A character that belongs to exactly one group and isn't confusable.
     case unique
 
-}
-
-class WholeBuilder {
-
-    var valid: Set<Cp>
-    var confused: Set<Cp>
-    var complements: [Cp: [UInt8]] = [:]
-
-    init(_ valid: Set<Cp>, _ confused: Set<Cp>) {
-        self.valid = valid
-        self.confused = confused
-    }
-
-    func build() -> Whole {
-        return .confusable(
-            valid: valid,
-            confused: confused,
-            complements: complements
-        )
-    }
 }

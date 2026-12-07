@@ -11,34 +11,35 @@ private func asSigned(_ i: Int) -> Int {
     return (i & 1) != 0 ? (~i >> 1) : (i >> 1)
 }
 
-class Decoder {
+/// Reads the compressed payloads (`spec.bin`, `nf.bin`) written by `swift run compress`.
+///
+/// Format: a header of bucket widths (unary deltas, terminated by 0), then a stream of
+/// unsigned symbols. A symbol in bucket `i` is `i` one-bits, a zero-bit (except in the
+/// last bucket), and `width[i]` bits of offset into that bucket.
+package final class Decoder {
 
-    let data: Data
+    let bytes: [UInt8]
+    var index = 0
+    var word: UInt8 = 0
+    var mask: UInt8 = 0
+    private(set) var magic: [Int] = []
 
-    lazy var magic = {
-        var v: [Int] = []
+    package init(_ data: Data) {
+        self.bytes = [UInt8](data)
         var w = 0
         while true {
             let dw = readUnary()
             if dw == 0 { break }
             w += dw
-            v.append(w)
+            magic.append(w)
         }
-        return v
-    }()
-
-    var index = 0
-    var word: UInt8 = 0
-    var mask: UInt8 = 0
-
-    init(_ data: Data) {
-        self.data = data
+        precondition(!magic.isEmpty, "invalid payload: no widths")
     }
 
     func readBit() -> Bool {
         if mask == 0 {
-            if index >= data.count { fatalError() }
-            word = data[index]
+            precondition(index < bytes.count, "invalid payload: truncated")
+            word = bytes[index]
             index += 1
             mask = 1
         }
@@ -63,12 +64,11 @@ class Decoder {
         return x
     }
 
-    func readUnsigned() -> Int {
+    package func readUnsigned() -> Int {
         var a = 0
-        var w = 0
         var i = 0
         while true {
-            w = magic[i]
+            let w = magic[i]
             i += 1
             if i == magic.count || !readBit() { return a + readBinary(w) }
             a += 1 << w
@@ -94,6 +94,7 @@ class Decoder {
         return readArray(count) { $0 + asSigned($1) }
     }
 
+    /// sorted, distinct
     func readUnique() -> [Int] {
         var v = readSortedAscending(readUnsigned())
         let n = readUnsigned()
@@ -102,10 +103,9 @@ class Decoder {
             let vS = readUnsortedDeltas(n)
             v.reserveCapacity(v.count + vS.reduce(0, +))
             for (x, s) in zip(vX, vS) {
-                for i in x..<(x + s) {
-                    v.append(i)
-                }
+                v.append(contentsOf: x..<(x + s))
             }
+            v.sort()
         }
         return v
     }
@@ -117,7 +117,7 @@ class Decoder {
         return v
     }
 
-    func readTree<T>(
+    private func readTree<T>(
         _ results: inout [T],
         _ fn: ([Int]) -> T,
         _ path: inout [Int]
@@ -126,7 +126,7 @@ class Decoder {
         path.append(0)
         for x in readSortedAscending(readUnsigned()) {
             path[depth] = x
-            results.append(fn(Array(path)))
+            results.append(fn(path))
         }
         for x in readSortedAscending(readUnsigned()) {
             path[depth] = x
@@ -158,17 +158,16 @@ class Decoder {
         while true {
             let w = readUnsigned()
             if w == 0 { break }
-            let keys = readUnique().sorted()
+            let keys = readUnique()
             let n = keys.count
-            var m = Array(repeating: Array(repeating: 0, count: w), count: n)
+            var m = Array(repeating: [Cp](repeating: 0, count: w), count: n)
             for j in 0..<w {
-                let v = readUnsortedDeltas(n)
-                for i in 0..<n {
-                    m[i][j] = v[i]
+                for (i, x) in readUnsortedDeltas(n).enumerated() {
+                    m[i][j] = Cp(x)
                 }
             }
-            for i in 0..<n {
-                ret[Cp(keys[i])] = cast(m[i])
+            for (key, cps) in zip(keys, m) {
+                ret[Cp(key)] = cps
             }
         }
         return ret
@@ -187,51 +186,56 @@ class Decoder {
         return ret
     }
 
-    func readWholes(_ group: [Group]) -> [Whole] {
-        class Extent {
-            var groups: Set<Group> = []
+    /// Reads the whole-script confusables and connects each member to the groups
+    /// (outside of its own extent) that contain a lookalike.
+    func readWholes(_ groups: [Group]) -> [Whole] {
+        struct Extent {
+            var groups: [Int] = []  // ordered
+            var set: Set<Int> = []
             var cps: [Cp] = []
         }
         var ret: [Whole] = []
-        var dedups: [[UInt8]: [UInt8]] = [:]
         while true {
-            let confused = readSet()
+            let confused = cast(readUnique())
             if confused.isEmpty { break }
-            let valid = readSet()
-            let whole = WholeBuilder(valid, confused)
-            var cover: Set<Group> = []
+            let valid = cast(readUnique())
+            // iterate in a deterministic order (sorted by cp) so the extents,
+            // and therefore the error messages, match the reference
             var extents: [Extent] = []
-            for v in [valid, confused] {
-                for cp in v {
-                    let gs = group.filter { $0.contains(cp) }
-                    let extent =
-                        extents.first { e in
-                            gs.contains(where: { e.groups.contains($0) })
-                        }
-                        ?? {
-                            let temp = Extent()
-                            extents.append(temp)
-                            return temp
-                        }()
-                    extent.cps.append(cp)
-                    extent.groups.formUnion(gs)
-                    cover.formUnion(gs)
+            for cp in (valid + confused).sorted() {
+                let gs = groups.indices.filter { groups[$0].contains(cp) }
+                let k: Int
+                if let i = extents.firstIndex(where: { e in
+                    gs.contains(where: e.set.contains)
+                }) {
+                    k = i
+                } else {
+                    k = extents.count
+                    extents.append(Extent())
+                }
+                extents[k].cps.append(cp)
+                for g in gs where extents[k].set.insert(g).inserted {
+                    extents[k].groups.append(g)
                 }
             }
+            let union = extents.flatMap(\.groups)
+            var complements: [Cp: [Int]] = [:]
             for extent in extents {
-                let complement = cover.filter { !extent.groups.contains($0) }
-                    .map { UInt8($0.index) }.sorted()
-                let dedup =
-                    dedups[complement]
-                    ?? {
-                        dedups[complement] = complement
-                        return complement
-                    }()
+                var seen: Set<Int> = []
+                let complement = union.filter {
+                    !extent.set.contains($0) && seen.insert($0).inserted
+                }
                 for cp in extent.cps {
-                    whole.complements[cp] = dedup
+                    complements[cp] = complement
                 }
             }
-            ret.append(whole.build())
+            ret.append(
+                .confusable(
+                    valid: Set(valid),
+                    confused: Set(confused),
+                    complements: complements
+                )
+            )
         }
         return ret
     }

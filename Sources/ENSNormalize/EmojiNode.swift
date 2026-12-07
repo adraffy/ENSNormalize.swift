@@ -5,26 +5,24 @@
 //  Created by raffy.eth on 8/24/25.
 //
 
-public struct EmojiNode: Sendable {
+struct EmojiNode: Sendable {
 
     let emoji: EmojiSequence?
     let children: [Cp: EmojiNode]?
 
 }
 
-class EmojiNodeBuilder {
+final class EmojiNodeBuilder {
 
     var emoji: EmojiSequence?
     var children: [Cp: EmojiNodeBuilder]?
 
     func then(_ cp: Cp) -> EmojiNodeBuilder {
-        if children == nil {
-            children = [:]
-        }
-        if let child = children![cp] {
+        if let child = children?[cp] {
             return child
         }
         let node = EmojiNodeBuilder()
+        children = children ?? [:]
         children![cp] = node
         return node
     }
@@ -32,9 +30,7 @@ class EmojiNodeBuilder {
     func build() -> EmojiNode {
         return EmojiNode(
             emoji: emoji,
-            children: children?.mapValues {
-                $0.build()
-            }
+            children: children?.mapValues { $0.build() }
         )
     }
 

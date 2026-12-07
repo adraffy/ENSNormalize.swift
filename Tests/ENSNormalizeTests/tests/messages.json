@@ -1,0 +1,758 @@
+[
+	{
+		"name": " ",
+		"error": "disallowed character: \" \"‎ {20}"
+	},
+	{
+		"name": "．",
+		"error": "disallowed character: \"．\"‎ {FF0E}"
+	},
+	{
+		"name": "。",
+		"error": "disallowed character: \"。\"‎ {3002}"
+	},
+	{
+		"name": "｡",
+		"error": "disallowed character: \"｡\"‎ {FF61}"
+	},
+	{
+		"name": "◌̈bb.at",
+		"error": "disallowed character: \"◌\"‎ {25CC}"
+	},
+	{
+		"name": "⓫⓬⓭⓮⓯⓰⓱⓲⓳⓴⓿",
+		"error": "disallowed character: \"⓫\"‎ {24EB}"
+	},
+	{
+		"name": "⓵⓶⓷⓸⓹⓺⓻⓼⓽⓾",
+		"error": "disallowed character: \"⓵\"‎ {24F5}"
+	},
+	{
+		"name": "➊➋➌➍➎➏➐➑➒➓",
+		"error": "disallowed character: \"➊\"‎ {278A}"
+	},
+	{
+		"name": "❶❷❸❹❺❻❼❽❾❿",
+		"error": "disallowed character: \"❶\"‎ {2776}"
+	},
+	{
+		"name": "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩",
+		"error": "disallowed character: \"🅐\"‎ {1F150}"
+	},
+	{
+		"name": "️",
+		"error": "empty label"
+	},
+	{
+		"name": ".",
+		"error": "empty label"
+	},
+	{
+		"name": ".eth",
+		"error": "empty label"
+	},
+	{
+		"name": "eth.",
+		"error": "empty label"
+	},
+	{
+		"name": "...eth",
+		"error": "empty label"
+	},
+	{
+		"name": ".̃.",
+		"error": "empty label"
+	},
+	{
+		"name": "a.b.c.d.",
+		"error": "empty label"
+	},
+	{
+		"name": "123456789012345678901234567890123456789012345678901234567890123.123456789012345678901234567890123456789012345678901234567890123.123456789012345678901234567890123456789012345678901234567890123.123456789012345678901234567890123456789012345678901234567890b.",
+		"error": "empty label"
+	},
+	{
+		"name": "123456789012345678901234567890123456789012345678901234567890123.1234567890123456789012345678901234567890123456789012345678901234.123456789012345678901234567890123456789012345678901234567890123.12345678901234567890123456789012345678901234567890123456789a.",
+		"error": "empty label"
+	},
+	{
+		"name": "123456789012345678901234567890123456789012345678901234567890123.1234567890ä123456789012345678901234567890123456789012345.123456789012345678901234567890123456789012345678901234567890123.123456789012345678901234567890123456789012345678901234567890b.",
+		"error": "empty label"
+	},
+	{
+		"name": "test‍",
+		"error": "disallowed character: {200D}"
+	},
+	{
+		"name": "‍test",
+		"error": "disallowed character: {200D}"
+	},
+	{
+		"name": "💩‍💩",
+		"error": "disallowed character: {200D}"
+	},
+	{
+		"name": "🏳︎‍🌈",
+		"error": "disallowed character: {200D}"
+	},
+	{
+		"name": "🏴󠁷󠁴󠁦󠁿",
+		"error": "disallowed character: {E0077}"
+	},
+	{
+		"name": "\u0000",
+		"error": "disallowed character: {00}"
+	},
+	{
+		"name": "\u0001",
+		"error": "disallowed character: {01}"
+	},
+	{
+		"name": "\u0002",
+		"error": "disallowed character: {02}"
+	},
+	{
+		"name": "\u0003",
+		"error": "disallowed character: {03}"
+	},
+	{
+		"name": "\u0004",
+		"error": "disallowed character: {04}"
+	},
+	{
+		"name": "'a",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "’¢",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "'444",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "'04'",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "’6969",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "'01'",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "'200",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "’tis",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "'4444",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "’8888",
+		"error": "illegal placement: leading apostrophe"
+	},
+	{
+		"name": "a’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "¢’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "charles’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "123’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "anons'",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "jake’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "7777’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "diggin’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "chucknorris'",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "0001’",
+		"error": "illegal placement: trailing apostrophe"
+	},
+	{
+		"name": "a'’a",
+		"error": "illegal placement: apostrophe + apostrophe"
+	},
+	{
+		"name": "¢’’¢",
+		"error": "illegal placement: apostrophe + apostrophe"
+	},
+	{
+		"name": "a_b",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "0___o",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "6_6",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "0__0",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "get_right",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "6_9",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "_toshi_",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "💩_💩_💩",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "ox_zung",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "_£_",
+		"error": "underscore allowed only at start"
+	},
+	{
+		"name": "̃",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "̨",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "𖽑",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "᯳",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "꯬",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "𑂂",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "𑚬",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "֜",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "َ",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "́",
+		"error": "illegal placement: leading combining mark"
+	},
+	{
+		"name": "💩̃",
+		"error": "illegal placement: emoji + combining mark: \"💩 + ◌̃\""
+	},
+	{
+		"name": "󠆵؇اﱶ𐻍ی𐹥﯇ﰼﰼݓ﯂صﶎ✴️𐻹ࢗࡾ𐻳ث",
+		"error": "illegal placement: emoji + combining mark: \"✴ + ◌𐻹\""
+	},
+	{
+		"name": "৹৪৸৸ঢ়৷ঢঢ়ঙক👨🏽‍🦼ু৲ৄঠথগৡ",
+		"error": "illegal placement: emoji + combining mark: \"👨🏽‍🦼 + ◌ু\""
+	},
+	{
+		"name": "ਲ਼ਗ਼ੲ੯ਸਖ🏴󠁧󠁢󠁥󠁮󠁧󠁿ਿਸ਼ਫ਼ੵਝ🕕️ੳ",
+		"error": "illegal placement: emoji + combining mark: \"🏴󠁧󠁢󠁥󠁮󠁧󠁿 + ◌ਿ\""
+	},
+	{
+		"name": "👨🏿‍🤝‍👨🏾ే౪౭జ󠅫",
+		"error": "illegal placement: emoji + combining mark: \"👨🏿‍🤝‍👨🏾 + ◌ే\""
+	},
+	{
+		"name": "౧౫౭ాౝఆౌ౩థౚ👨🏽‍🦼‍➡️ో",
+		"error": "illegal placement: emoji + combining mark: \"👨🏽‍🦼‍➡ + ◌ో\""
+	},
+	{
+		"name": "ౠళ఼౧చఝఈదఋొఝ🫴️💂🏽ఄడట🧑🏿‍🦲",
+		"error": "illegal placement: emoji + combining mark: \"💂🏽 + ◌ఄ\""
+	},
+	{
+		"name": "👨🏻‍✈️ဲ👨🏻‍❤️‍💋‍👨🏻",
+		"error": "illegal placement: emoji + combining mark: \"👨🏻‍✈ + ◌ဲ\""
+	},
+	{
+		"name": "૫ે૪૱ઞ🕶️િ👩🏿‍🐰‍👩🏾",
+		"error": "illegal placement: emoji + combining mark: \"🕶 + ◌િ\""
+	},
+	{
+		"name": "૯ક૽ઍ🩱️ૺેંિઆપ👩🏿‍❤️‍👨🏻૧",
+		"error": "illegal placement: emoji + combining mark: \"🩱 + ◌ૺ\""
+	},
+	{
+		"name": "àáâãã̃āäåă",
+		"error": "illegal placement: unsupported combining mark: \"ã + ◌̃\""
+	},
+	{
+		"name": "a𐻋",
+		"error": "illegal placement: unsupported combining mark: \"a + ◌𐻋\""
+	},
+	{
+		"name": "א̇",
+		"error": "illegal placement: unsupported combining mark: \"א + ◌̇\""
+	},
+	{
+		"name": "א̈",
+		"error": "illegal placement: unsupported combining mark: \"א + ◌̈\""
+	},
+	{
+		"name": "ก̃",
+		"error": "illegal placement: unsupported combining mark: \"ก + ◌̃\""
+	},
+	{
+		"name": "ա̈",
+		"error": "illegal placement: unsupported combining mark: \"ա + ◌̈\""
+	},
+	{
+		"name": "x̂",
+		"error": "illegal placement: unsupported combining mark: \"x + ◌̂\""
+	},
+	{
+		"name": "İzmir",
+		"error": "illegal placement: unsupported combining mark: \"i + ◌̇\""
+	},
+	{
+		"name": "abً",
+		"error": "illegal placement: unsupported combining mark: \"b + ◌ً\""
+	},
+	{
+		"name": "ა́",
+		"error": "illegal placement: unsupported combining mark: \"ა + ◌́\""
+	},
+	{
+		"name": "آٍٍ",
+		"error": "duplicate non-spacing marks: \"◌ٍ\"‎ {64D}"
+	},
+	{
+		"name": "آٍٍٍ",
+		"error": "duplicate non-spacing marks: \"◌ٍ\"‎ {64D}"
+	},
+	{
+		"name": "ب𐻋𐻋",
+		"error": "duplicate non-spacing marks: \"◌𐻋\"‎ {10ECB}"
+	},
+	{
+		"name": "ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้ส้้้้้้้้้้้้้้้้้้้้",
+		"error": "duplicate non-spacing marks: \"◌้\"‎ {E49}"
+	},
+	{
+		"name": "ด้้้้้็็็็็้้้้้็็็็็้้้้้้้้็็็็็้้้้้็็็็็้้้้้้้้็็็็็้้้้้็็็็็้้้้้้้้็็็็็้",
+		"error": "duplicate non-spacing marks: \"◌้\"‎ {E49}"
+	},
+	{
+		"name": "য়ড়ঢ়৺🤱🏾য়়ড়৶ঘল",
+		"error": "duplicate non-spacing marks: \"◌়\"‎ {9BC}"
+	},
+	{
+		"name": "ཀྵ࿀ྑཁཱྃྃ࿄ྈྴ༠ྗ",
+		"error": "duplicate non-spacing marks: \"◌ྃ\"‎ {F83}"
+	},
+	{
+		"name": "ໝໜຏິິ້ຐ໐ໍ👩🏿‍🐰‍👩🏻ອໜ",
+		"error": "duplicate non-spacing marks: \"◌ິ\"‎ {EB4}"
+	},
+	{
+		"name": "૩󠅚ઉ૧ક૩૾૾ઝડભછઘઋઘ",
+		"error": "duplicate non-spacing marks: \"◌૾\"‎ {AFE}"
+	},
+	{
+		"name": "ታጴ፟𞟫ኞሚረጏ𞟻ⷍቫዳ፟ሒጵ፞ሂፓ፝፝፝",
+		"error": "duplicate non-spacing marks: \"◌፝\"‎ {135D}"
+	},
+	{
+		"name": "إؐؑؒؓ",
+		"error": "excessive non-spacing marks: \"إؐؑؒؓ\"‎ (5/4)"
+	},
+	{
+		"name": "إؐؑؒؓؔ",
+		"error": "excessive non-spacing marks: \"إؐؑؒؓؔ\"‎ (6/4)"
+	},
+	{
+		"name": "xn--ls8h",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "te--st",
+		"error": "invalid label extension: \"te--\""
+	},
+	{
+		"name": "xn--fa-hia.de",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--0ca24w",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--0-sfa.xn--4db",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--0ca.xn--ssa73l",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--0ca.xn--0-zhcb98c",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--ssa.xn--4db",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--0ca.xn--0-zhc74b",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "xn--0ca88g.xn--4db",
+		"error": "invalid label extension: \"xn--\""
+	},
+	{
+		"name": "ᎫᏦᎥ",
+		"error": "whole-script confusable: Restricted[Cher]/Latin"
+	},
+	{
+		"name": "ꓖꓳꓓ",
+		"error": "whole-script confusable: Restricted[Lisu]/Latin"
+	},
+	{
+		"name": "аррӏе",
+		"error": "whole-script confusable: Cyrillic/Latin"
+	},
+	{
+		"name": "ଠ୦୨ଁ",
+		"error": "whole-script confusable: Oriya/Bengali"
+	},
+	{
+		"name": "0х",
+		"error": "whole-script confusable: Cyrillic/Latin"
+	},
+	{
+		"name": "𑷱",
+		"error": "whole-script confusable: Bengali/Restricted[Tirh]"
+	},
+	{
+		"name": "ӕ",
+		"error": "whole-script confusable: Cyrillic/Latin"
+	},
+	{
+		"name": "α∞",
+		"error": "whole-script confusable: Greek/Latin"
+	},
+	{
+		"name": "а∞",
+		"error": "whole-script confusable: Cyrillic/Latin"
+	},
+	{
+		"name": "ஐ௮",
+		"error": "whole-script confusable: Tamil/Restricted[Gran]"
+	},
+	{
+		"name": "0x𐱅𐰇𐰼𐰰",
+		"error": "illegal mixture: Latin + Restricted[Orkh] \"𐱅\"‎ {10C45}"
+	},
+	{
+		"name": "0nephi⳩",
+		"error": "illegal mixture: Latin + Restricted[Copt] \"⳩\"‎ {2CE9}"
+	},
+	{
+		"name": "ㄅ一",
+		"error": "illegal mixture: Restricted[Bopo] + Han \"一\"‎ {4E00}"
+	},
+	{
+		"name": "一ㄅ",
+		"error": "illegal mixture: Han + Restricted[Bopo] \"ㄅ\"‎ {3105}"
+	},
+	{
+		"name": "乃卂ㄚ匚",
+		"error": "illegal mixture: Han + Restricted[Bopo] \"ㄚ\"‎ {311A}"
+	},
+	{
+		"name": "ب⃃",
+		"error": "illegal mixture: Arabic + Common \"⃃\"‎ {20C3}"
+	},
+	{
+		"name": "கஃక",
+		"error": "illegal mixture: Tamil + Telugu \"క\"‎ {C15}"
+	},
+	{
+		"name": "û۞",
+		"error": "illegal mixture: Latin + Arabic \"۞\"‎ {6DE}"
+	},
+	{
+		"name": "ॐ슺",
+		"error": "illegal mixture: Devanagari + Korean \"슺\"‎ {C2BA}"
+	},
+	{
+		"name": "촭𚿶",
+		"error": "illegal mixture: Korean + Japanese \"𚿶\"‎ {1AFF6}"
+	},
+	{
+		"name": "־א",
+		"error": "illegal placement: leading maqaf"
+	},
+	{
+		"name": "א־",
+		"error": "illegal placement: trailing maqaf"
+	},
+	{
+		"name": "א־־ב",
+		"error": "illegal placement: maqaf + maqaf"
+	},
+	{
+		"name": "א־־א",
+		"error": "illegal placement: maqaf + maqaf"
+	},
+	{
+		"name": "・a",
+		"error": "illegal placement: leading middle dot"
+	},
+	{
+		"name": "・⺀",
+		"error": "illegal placement: leading middle dot"
+	},
+	{
+		"name": "・・・",
+		"error": "illegal placement: leading middle dot"
+	},
+	{
+		"name": "・000・",
+		"error": "illegal placement: leading middle dot"
+	},
+	{
+		"name": "・👩‍🍳",
+		"error": "illegal placement: leading middle dot"
+	},
+	{
+		"name": "ب-𐻋",
+		"error": "illegal placement: combining mark on non-Arabic: \"- + ◌𐻋\""
+	},
+	{
+		"name": "ب-ًب",
+		"error": "illegal placement: combining mark on non-Arabic: \"- + ◌ً\""
+	},
+	{
+		"name": "א₪ּ",
+		"error": "illegal placement: combining mark on non-Hebrew: \"₪ + ◌ּ\""
+	},
+	{
+		"name": "₪ּא",
+		"error": "illegal placement: combining mark on non-Hebrew: \"₪ + ◌ּ\""
+	},
+	{
+		"name": "ก฿ั",
+		"error": "illegal placement: combining mark on non-Thai: \"฿ + ◌ั\""
+	},
+	{
+		"name": "\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"080\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"\"\"088\"\"\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"77,777\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"9,000\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"1,000,000,000,000,000\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"060\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"\"\"690\"\"\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "\"00,01\"",
+		"error": "disallowed character: \"\"\"‎ {22}"
+	},
+	{
+		"name": "⁄¢",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "⁄player",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "⁄game",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "⁄pol⁄",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "⁄l⁄letamask",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "⁄biz⁄",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "⁄player1",
+		"error": "illegal placement: leading fraction slash"
+	},
+	{
+		"name": "¢⁄",
+		"error": "illegal placement: trailing fraction slash"
+	},
+	{
+		"name": "0001⁄",
+		"error": "illegal placement: trailing fraction slash"
+	},
+	{
+		"name": "¢⁄⁄¢",
+		"error": "illegal placement: fraction slash + fraction slash"
+	},
+	{
+		"name": "⺀・",
+		"error": "illegal placement: trailing middle dot"
+	},
+	{
+		"name": "ꉱꑬ･",
+		"error": "illegal placement: trailing middle dot"
+	},
+	{
+		"name": "🧘🏽‍♂️ꐉ🕛️･",
+		"error": "illegal placement: trailing middle dot"
+	},
+	{
+		"name": "ꉱꑬᱹ･",
+		"error": "illegal placement: trailing middle dot"
+	},
+	{
+		"name": "⺀・・⺀",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ㄆㆤㄢㄙㆨ🧍️ㆠ･･ㄥㄢ･･ㄚ",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ㆰㄑㄠㄉ･･ㆣㆪㆠ🦺️ㄗ󠅔ㄑ🦦️ㄧㆨ",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ㄧ･󠆸ㆩㆯㄉ･󠄥ㄧㄌㄕ･･･ㄟㆱㆮ･ㄓㄢ･",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ꊸꇋꄶ🫅🏿ꍂꊴꋝ･･ꍟ･ꀩꅍꉰ",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ㄆㆤߘㄢㄙㆨ🧍️ㆠ･･ㄥㄢ･･ㄚ",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ㆰㄑㄠㄉ･･ㆣㆪㆠ𐡌🦺️ㄗ󠅔ㄑ🦦️ㄧㆨ",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ㄧ･󠆸ㆩㆯㄉ･󠄥ㄧㄌㄕ･･･ㄟㆱㆮ･ㄓъㄢ･",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "ꊸꇋꄶꫲ🫅🏿ꍂꊴꋝ･･ꍟ･ꀩꅍꉰ",
+		"error": "illegal placement: middle dot + middle dot"
+	},
+	{
+		"name": "اللہ",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	},
+	{
+		"name": "جواہر",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	},
+	{
+		"name": "انشاءاللہ",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	},
+	{
+		"name": "اللەاكبر",
+		"error": "illegal mixture: Arabic + \"ە\"‎ {6D5}"
+	},
+	{
+		"name": "تہران",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	},
+	{
+		"name": "شمائلہ",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	},
+	{
+		"name": "الہلہه",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	},
+	{
+		"name": "حمزہ",
+		"error": "illegal mixture: Arabic + \"ہ\"‎ {6C1}"
+	}
+]

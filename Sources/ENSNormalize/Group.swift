@@ -14,10 +14,13 @@ public struct Group: Sendable, Hashable, CustomStringConvertible {
         case restricted
     }
 
+    /// eg. "Latin" or "Bopo" (see `description` for the label type)
     public let name: String
     public let kind: Kind
-    let index: Int
-    let cmWhitelisted: Bool
+    /// index into `ENSIP15.groups` (priority order) or -1
+    public let index: Int
+    /// true if combining marks are limited to precomposed characters
+    public let cmWhitelisted: Bool
     public let primary: Set<Cp>
     public let secondary: Set<Cp>
 
@@ -41,12 +44,24 @@ public struct Group: Sendable, Hashable, CustomStringConvertible {
         return primary.contains(cp) || secondary.contains(cp)
     }
 
+    public var isRestricted: Bool {
+        return kind == .restricted
+    }
+
+    /// the label type, eg. "Latin" or "Restricted[Bopo]"
     public var description: String {
-        if case .restricted = kind {
-            return "Restricted[\(name)]"
-        } else {
-            return name
-        }
+        return isRestricted ? "Restricted[\(name)]" : name
+    }
+
+    // groups are identified by their index and name: comparing (or hashing)
+    // the character sets is unnecessary and expensive
+    public static func == (a: Group, b: Group) -> Bool {
+        return a.index == b.index && a.kind == b.kind && a.name == b.name
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(index)
+        hasher.combine(name)
     }
 
 }
