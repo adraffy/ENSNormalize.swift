@@ -35,6 +35,7 @@ func fail(_ msg: String) -> Never {
 
 func sha256(_ data: Data) -> String? {
     #if canImport(CryptoKit)
+        guard #available(macOS 10.15, *) else { return nil }
         return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     #else
         return nil
@@ -42,6 +43,8 @@ func sha256(_ data: Data) -> String? {
 }
 
 func fetch(_ url: URL, accept: String? = nil) async throws -> Data {
+    // the package declares no platforms (the library supports any macOS), so gate the newer API
+    guard #available(macOS 12, *) else { fail("--download requires macOS 12") }
     var req = URLRequest(url: url)
     if let accept { req.setValue(accept, forHTTPHeaderField: "Accept") }
     let (data, res) = try await URLSession.shared.data(for: req)
