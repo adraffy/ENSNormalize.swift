@@ -7,11 +7,10 @@
 
 import Foundation
 
-typealias Packed = UInt32
+package typealias Packed = UInt32
 
-let SHIFT = 24
+package let SHIFT = 24
 let MASK: Packed = (1 << SHIFT) - 1
-let NONE = -1
 
 let S0: Cp = 0xAC00
 let L0: Cp = 0x1100
@@ -37,16 +36,20 @@ private func unpackCP(_ packed: Packed) -> Cp {
     return Cp(packed & MASK)
 }
 
+/// Unicode Normalization Forms (NFC, NFD)
 public final class NF: Sendable {
 
-    let unicodeVersion: String
-    let exclusions: Set<Cp>
-    let quickCheck: Set<Cp>
-    let decomps: [Cp: [Cp]]
+    /// eg. "18.0.0"
+    public let unicodeVersion: String
+    package let exclusions: Set<Cp>
+    package let quickCheck: Set<Cp>
+    /// 2-character decompositions are stored reversed
+    package let decomps: [Cp: [Cp]]
     let recomps: [Cp: [Cp: Cp]]
-    let ranks: [Cp: Packed]
+    /// codepoint => combining class (as rank << SHIFT)
+    package let ranks: [Cp: Packed]
 
-    convenience init() {
+    public convenience init() {
         guard
             let url = Bundle.module.url(forResource: "nf", withExtension: "bin")
         else {
@@ -55,21 +58,21 @@ public final class NF: Sendable {
         self.init(Decoder(try! Data(contentsOf: url)))
     }
 
-    init(_ decoder: Decoder) {
+    package init(_ decoder: Decoder) {
         unicodeVersion = decoder.readString()
         exclusions = decoder.readSet()
         quickCheck = decoder.readSet()
 
         var decomps: [Cp: [Cp]] = [:]
         var recomps: [Cp: [Cp: Cp]] = [:]
-        let decomp1 = cast(decoder.readUnique().sorted())
+        let decomp1 = cast(decoder.readUnique())
         for (cp, a) in zip(
             decomp1,
             cast(decoder.readUnsortedDeltas(decomp1.count))
         ) {
             decomps[cp] = [a]
         }
-        let decomp2 = cast(decoder.readUnique().sorted())
+        let decomp2 = cast(decoder.readUnique())
         for (cp, (a, b)) in zip(
             decomp2,
             zip(
@@ -79,9 +82,7 @@ public final class NF: Sendable {
         ) {
             decomps[cp] = [b, a]  // reversed
             if !exclusions.contains(cp) {
-                var recomp = recomps[a, default: [:]]
-                recomp[b] = cp
-                recomps[a] = recomp
+                recomps[a, default: [:]][b] = cp
             }
         }
         self.decomps = decomps

@@ -7,12 +7,14 @@
 
 extension String {
 
-    public func ensNormalized() throws -> String {
+    /// ENSIP-15 normalize: throws `NormError` on invalid names.
+    public func ensNormalized() throws(NormError) -> String {
         return try ENSIP15.normalize(self)
     }
 
-    public func ensBeautified() throws -> String {
+    /// Like `ensNormalized()` but emoji keep FE0F and non-Greek "ξ" becomes "Ξ".
+    public func ensBeautified() throws(NormError) -> String {
         return try ENSIP15.beautify(self)
     }
-    
+
 }

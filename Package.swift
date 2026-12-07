@@ -17,6 +17,12 @@ let package = Package(
                 .process("data")
             ]
         ),
+        // swift run compress: ens-normalize-derive output => Sources/ENSNormalize/data/*.bin
+        .executableTarget(
+            name: "compress",
+            dependencies: ["ENSNormalize"],
+            path: "Sources/compress"
+        ),
         .testTarget(
             name: "ENSNormalizeTests",
             dependencies: ["ENSNormalize"],

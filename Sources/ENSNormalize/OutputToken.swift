@@ -5,7 +5,7 @@
 //  Created by raffy.eth on 8/24/25.
 //
 
-public enum OutputToken {
+public enum OutputToken: Sendable, Hashable {
 
     case text([Cp])
     case emoji(EmojiSequence)
@@ -14,4 +14,5 @@ public enum OutputToken {
         if case .emoji = self { return true }
         return false
     }
+
 }
